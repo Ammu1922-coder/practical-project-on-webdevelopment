@@ -147,6 +147,19 @@ body{
     transition:.3s;
 }
 
+
+.menu-btn.active span:nth-child(1){
+    transform:rotate(45deg) translate(5px,5px);
+}
+
+.menu-btn.active span:nth-child(2){
+    opacity:0;
+}
+
+.menu-btn.active span:nth-child(3){
+    transform:rotate(-45deg) translate(5px,-5px);
+}
+
 /* Hero */
 
 .hero{
@@ -274,6 +287,19 @@ body{
 
 .card h3{
     margin-bottom:15px;
+}
+
+.card,
+.impact-box{
+    opacity:0;
+    transform:translateY(40px);
+    transition:all .7s ease;
+}
+
+.card.visible,
+.impact-box.visible{
+    opacity:1;
+    transform:translateY(0);
 }
 
 /* Impact */
