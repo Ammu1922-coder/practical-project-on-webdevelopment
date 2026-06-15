@@ -8,46 +8,19 @@ menuBtn.addEventListener("click", () => {
 });
 
 
-// Counter Animation
+// fade Animation
 
-function animateCounter(id, target) {
-  const element = document.getElementById(id);
-
-  let count = 0;
-
-  const increment = target / 100;
-
-  const timer = setInterval(() => {
-    count += increment;
-
-    if (count >= target) {
-      count = target;
-      clearInterval(timer);
-    }
-
-    element.innerText = Math.floor(count) + "+";
-  }, 20);
-}
-
-let counterStarted = false;
+const faders = document.querySelectorAll(".fade-up");
 
 window.addEventListener("scroll", () => {
+  faders.forEach((item) => {
+    const position = item.getBoundingClientRect().top;
 
-  const impactSection = document.querySelector(".impact");
-
-  const position = impactSection.getBoundingClientRect().top;
-
-  if (position < window.innerHeight && !counterStarted) {
-
-    counterStarted = true;
-
-    animateCounter("children", 5000);
-    animateCounter("volunteers", 300);
-    animateCounter("schools", 50);
-    animateCounter("projects", 120);
-  }
+    if (position < window.innerHeight - 100) {
+      item.classList.add("show");
+    }
+  });
 });
-
 
 // Contact Form
 
@@ -97,3 +70,4 @@ menuBtn.addEventListener("click", () => {
     menuBtn.classList.toggle("active");
 
 });
+
