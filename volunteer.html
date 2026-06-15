@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Volunteer Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Naye<span>Pankh</span></div>
+</nav>
+
+<section class="contact">
+
+<h2>Become A Volunteer</h2>
+
+<form id="volunteerForm">
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="email" placeholder="Email Address" required>
+
+<input type="tel" placeholder="Phone Number" required>
+
+<input type="text" placeholder="Skills" required>
+
+<textarea rows="5"
+placeholder="Why do you want to volunteer?">
+</textarea>
+
+<button type="submit">
+Register
+</button>
+
+</form>
+
+</section>
+
+<script>
+document.getElementById("volunteerForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+alert("Thank you for registering as a volunteer!");
+
+this.reset();
+
+});
+</script>
+
+</body>
+</html>
